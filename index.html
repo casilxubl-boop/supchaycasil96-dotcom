@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ร้านเฮียบิ๊ก พาปั่มฟอล</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Kanit',sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#f6f1e8,#eee4d6);
+    padding:20px;
+    color:#4e3f33;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.logo{
+    width:130px;
+    height:130px;
+    background:#ffd54f;
+    border-radius:50%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+
+h1{
+    font-size:40px;
+    margin-top:20px;
+    font-weight:800;
+}
+
+.button{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 30px;
+    background:#66bb6a;
+    color:white;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    margin-bottom:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.08);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-top:10px;
+    font-size:16px;
+}
+
+.check-btn{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#ff9800;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:15px;
+    font-weight:600;
+}
+.footer{
+    text-align:center;
+    margin-top:40px;
+    font-size:14px;
+    opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">🔥</div>
+        <h1>ร้านเฮียบิ๊ก พาปั่มฟอล</h1>
+        <a class="button" onclick="document.getElementById('check').scrollIntoView();">
+            📦 เช็คงาน
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>📌 เกี่ยวกับร้าน</h2>
+        รับปั้มฟอล ปั้มไลค์ เพิ่มยอดเข้าถึงทุกแพลตฟอร์ม  
+        งานไว ปลอดภัย ดูเป็นธรรมชาติ 🔥
+    </div>
+
+    <div class="card" id="check">
+        <h2>🔎 เช็คสถานะงาน</h2>
+        กรอกเลขออเดอร์ของคุณ
+        <input type="text" id="orderInput" placeholder="เช่น HB1234">
+        <button class="check-btn" onclick="checkOrder()">เช็คงาน</button>
+        <div class="result" id="result"></div>
+    </div>
+
+    <div class="footer">
+        © 2026 ร้านเฮียบิ๊ก พาปั่มฟอล
+    </div>
+
+</div>
+
+<script>
+function checkOrder(){
+    var order = document.getElementById("orderInput").value;
+    var result = document.getElementById("result");
+
+    if(order === "HB1234"){
+        result.innerHTML = "✅ งานกำลังดำเนินการ (50%)";
+        result.style.color = "orange";
+    }
+    else if(order === "HB9999"){
+        result.innerHTML = "🎉 งานเสร็จสมบูรณ์แล้ว";
+        result.style.color = "green";
+    }
+    else{
+        result.innerHTML = "❌ ไม่พบเลขออเดอร์ กรุณาตรวจสอบอีกครั้ง";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
